@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0F766E" />
+  <circle cx="256" cy="256" r="156" fill="#115E59" />
+  <!-- Left leaf -->
+  <path d="M256 352C184 352 136 300 136 228C194 228 242 268 256 322V352Z" fill="#99F6E4" />
+  <!-- Right leaf -->
+  <path d="M256 352C328 352 376 300 376 228C318 228 270 268 256 322V352Z" fill="#5EEAD4" />
+  <!-- Stem -->
+  <rect x="246" y="216" width="20" height="148" rx="10" fill="#FFFFFF" />
+  <!-- Bloom / Rupee Emblem -->
+  <circle cx="256" cy="176" r="64" fill="#F59E0B" />
+  <path d="M230 148H282M230 166H282M246 148C262 148 268 156 268 166C268 178 258 184 238 184L272 212" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

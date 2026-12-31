@@ -1,0 +1,6 @@
+{
+  "name": "BudgetBloom",
+  "description": "Smart Spending. Happy Family. Track family expenses, plan daily BUY/NEED/WANT/LUXURY purchases, manage monthly budgets, alerts, savings challenges, rewards, and automatic next-month budget planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

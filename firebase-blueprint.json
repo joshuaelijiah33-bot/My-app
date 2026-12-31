@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and household pointer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "householdId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "householdId", "createdAt", "updatedAt"]
+    },
+    "Household": {
+      "title": "Household",
+      "description": "Family household workspace configuration, income, and gamification balance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "monthlyIncome": { "type": "number" },
+        "savingsTargetPct": { "type": "number" },
+        "points": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "ownerId", "monthlyIncome", "savingsTargetPct", "points", "streakDays", "createdAt", "updatedAt"]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "Member of the household for spending attribution.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 50 },
+        "role": { "type": "string", "enum": ["parent", "child"] },
+        "avatarKey": { "type": "string", "maxLength": 120 },
+        "monthlyAllowance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "role", "avatarKey", "monthlyAllowance", "createdAt"]
+    },
+    "CategoryBudget": {
+      "title": "CategoryBudget",
+      "description": "Monthly budget cap and alert threshold per spending category.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "category": { "type": "string", "maxLength": 40 },
+        "monthlyLimit": { "type": "number" },
+        "alertThresholdPct": { "type": "number" },
+        "isFixed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "monthKey", "category", "monthlyLimit", "alertThresholdPct", "isFixed", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Recorded family expense entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 100 },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "maxLength": 40 },
+        "priority": { "type": "string", "enum": ["BUY", "NEED", "WANT", "LUXURY"] },
+        "memberName": { "type": "string", "maxLength": 50 },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "notes": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "amount", "category", "priority", "memberName", "date", "monthKey", "notes", "createdAt"]
+    },
+    "PlannedPurchase": {
+      "title": "PlannedPurchase",
+      "description": "Daily purchase plan categorized by BUY, NEED, WANT, or LUXURY.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 100 },
+        "estimatedCost": { "type": "number" },
+        "category": { "type": "string", "maxLength": 40 },
+        "priority": { "type": "string", "enum": ["BUY", "NEED", "WANT", "LUXURY"] },
+        "memberName": { "type": "string", "maxLength": 50 },
+        "targetDate": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["planned", "purchased", "deferred"] },
+        "notes": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "estimatedCost", "category", "priority", "memberName", "targetDate", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Family savings goal with target amount and progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 80 },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "targetDate": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "category": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "targetAmount", "currentAmount", "targetDate", "category", "updatedAt"]
+    },
+    "SavingsChallenge": {
+      "title": "SavingsChallenge",
+      "description": "Active family savings challenge with check-ins and points.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 200 },
+        "rewardPoints": { "type": "number" },
+        "targetCheckIns": { "type": "number" },
+        "completedCheckIns": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "rewardPoints", "targetCheckIns", "completedCheckIns", "status", "updatedAt"]
+    },
+    "FamilyReward": {
+      "title": "FamilyReward",
+      "description": "Redeemable family reward unlocked with earned smart-spending points.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 160 },
+        "costPoints": { "type": "number" },
+        "redeemedCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "costPoints", "redeemedCount", "updatedAt"]
+    },
+    "BudgetAlert": {
+      "title": "BudgetAlert",
+      "description": "Persisted purchase and budget alert acknowledgment state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "title": { "type": "string", "maxLength": 100 },
+        "message": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 40 },
+        "acknowledged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "severity", "title", "message", "category", "acknowledged", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile linking to household."
+    },
+    "/households/{householdId}": {
+      "schema": { "$ref": "#/entities/Household" },
+      "description": "Family household root document."
+    },
+    "/households/{householdId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/FamilyMember" },
+      "description": "Family members belonging to the household."
+    },
+    "/households/{householdId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/CategoryBudget" },
+      "description": "Monthly category budgets for the household."
+    },
+    "/households/{householdId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Logged expenses for the household."
+    },
+    "/households/{householdId}/plannedPurchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PlannedPurchase" },
+      "description": "Daily planned purchases categorized by BUY/NEED/WANT/LUXURY."
+    },
+    "/households/{householdId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Family savings goals."
+    },
+    "/households/{householdId}/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/SavingsChallenge" },
+      "description": "Family savings challenges."
+    },
+    "/households/{householdId}/rewards/{rewardId}": {
+      "schema": { "$ref": "#/entities/FamilyReward" },
+      "description": "Redeemable family rewards."
+    },
+    "/households/{householdId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/BudgetAlert" },
+      "description": "Purchase and budget alerts."
+    }
+  }
+}
